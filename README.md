@@ -69,3 +69,7 @@ Press ⌘R on an iOS 17.4 or later simulator.
 There are none. The only logic is the background geometry: `rowCount`,
 `rowOffset` and `isMirrored`, in `AnimatedBackground` and `AlphaGlyph`. It is
 checked by eye in the simulator.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
