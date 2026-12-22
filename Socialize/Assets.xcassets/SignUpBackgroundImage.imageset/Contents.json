@@ -1,0 +1,15 @@
+{
+  "images" : [
+    {
+      "filename" : "3f116e2de860506c8da30e0d3ad20bb0.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
+  }
+}

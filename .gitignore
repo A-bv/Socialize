@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+Socialize.xcodeproj/xcuserdata/
+Socialize.xcodeproj/project.xcworkspace/xcuserdata/
+**/xcshareddata/WorkspaceSettings.xcsettings
