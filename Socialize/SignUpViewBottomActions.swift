@@ -12,8 +12,8 @@ import SwiftUI
 /// because no flow is wired yet.
 struct SignUpViewBottomActions: View {
     let buttonColor: Color
-    let onCreateAccount: () -> Void = {}
-    let onLogIn: () -> Void = {}
+    var onCreateAccount: () -> Void = {}
+    var onLogIn: () -> Void = {}
 
     // Sizes scale with Dynamic Type instead of being pinned to fixed points.
     // NOTE: the design calls for the custom "Krok" / "Roboto" faces; until they

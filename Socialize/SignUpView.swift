@@ -10,6 +10,9 @@ import SwiftUI
 /// The welcome screen. It layers a photo, the scrolling glyph background, a
 /// darkening gradient, the logo and the sign-up actions in one ZStack.
 struct SignUpView: View {
+    var onCreateAccount: () -> Void = {}
+    var onLogIn: () -> Void = {}
+
     private enum Constants {
         static let logoHeight: CGFloat = 144
         static let logoWidth: CGFloat = 150
@@ -51,7 +54,10 @@ struct SignUpView: View {
                     .offset(y: Constants.logoYOffset)
                     .accessibilityHidden(true)
 
-                SignUpViewBottomActions(buttonColor: Constants.brandColor)
+                SignUpViewBottomActions(
+                    buttonColor: Constants.brandColor,
+                    onCreateAccount: onCreateAccount,
+                    onLogIn: onLogIn)
             }
         }
     }
