@@ -1,21 +1,24 @@
 # Socialize
 
-An animated SwiftUI welcome screen for iPhone.
+**An animated SwiftUI welcome screen for iPhone — a full-screen grid of alpha glyphs that scrolls and loops with no visible seam.**
 
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
-![iOS 17.4+](https://img.shields.io/badge/iOS-17.4%2B-000000?logo=apple&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-iPhone-lightgrey)
+![iOS 17.4+](https://img.shields.io/badge/iOS-17.4%2B-007AFF?logo=apple&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-0A84FF?logo=swift&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
+
+One screen: a sign-up and log-in landing over the scrolling background. The two
+buttons are placeholders — there is no navigation, network or sign-in behind
+them yet.
 
 <p align="center">
   <img src="docs/demo.gif" alt="The Socialize welcome screen, with a background of scrolling alpha glyphs" width="280">
 </p>
 
-## What it is
+## Features
 
-One screen: a sign-up and log-in landing with a background of scrolling alpha
-glyphs. The two buttons are placeholders. There is no navigation, no network
-and no sign-in behind them yet.
+- **Seamless, efficient background** — a full-screen grid of alpha glyphs scrolls and loops with no visible seam, driven by one animated value and flattened per row, so it stays smooth without a stack of animations.
+- **Built for accessibility** — text scales with Dynamic Type, the lower half scrolls and the log-in line stacks at the largest sizes, the background freezes when Reduce Motion is on, and VoiceOver reads only the title, tagline and buttons.
 
 ## How it works
 
@@ -35,24 +38,10 @@ one value, so the rows stay in step. Even rows move right, odd rows move left,
 each by one cell width, so the identical glyphs line up again and the loop has
 no visible seam. Each row is flattened into one image with `drawingGroup`.
 
-### Limits
+## Build & run
 
-There is no backend. The custom design fonts are not bundled, so the screen
-uses the system font. Each of the title's two lines is held to one line and
-shrinks at the largest text sizes by design, rather than wrapping.
-
-## Accessibility
-
-Text scales with Dynamic Type. The background and the logo are hidden from
-VoiceOver, so it reads only the title, the tagline and the buttons. The
-background holds still when Reduce Motion is on.
-
-## Requirements
-
-Xcode 16 or later, which has the Swift 6 language mode. iOS 17.4 or later.
-iPhone only.
-
-## Run
+Requires Xcode 16 or later (Swift 6 language mode) and iOS 17.4 or later. iPhone
+only.
 
 ```bash
 git clone https://github.com/A-bv/Socialize.git
@@ -60,13 +49,18 @@ cd Socialize
 open Socialize.xcodeproj
 ```
 
-Press ⌘R on an iOS 17.4 or later simulator.
+Press ⌘R to run on a simulator, or ⌘U to run the tests.
 
 ## Tests
 
-There are none. The only logic is the background geometry: `rowCount`,
-`rowOffset` and `isMirrored`, in `AnimatedBackground` and `AlphaGlyph`. It is
-checked by eye in the simulator.
+A Swift Testing target covers the background geometry in `GlyphGrid`: how many
+rows fill the screen, each row's offset, and the mirrored direction — checking
+that the loop advances exactly one cell with no seam and that adjacent rows move
+in opposite directions.
+
+## Author
+
+Built and maintained by [A-bv](https://github.com/A-bv) · [LinkedIn](https://www.linkedin.com/in/bba4).
 
 ## License
 
