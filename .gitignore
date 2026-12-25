@@ -9,3 +9,5 @@ DerivedData/
 Socialize.xcodeproj/xcuserdata/
 Socialize.xcodeproj/project.xcworkspace/xcuserdata/
 **/xcshareddata/WorkspaceSettings.xcsettings
+# Keep the shared scheme (the global gitignore excludes every *.xcscheme)
+!Socialize.xcodeproj/xcshareddata/xcschemes/*.xcscheme

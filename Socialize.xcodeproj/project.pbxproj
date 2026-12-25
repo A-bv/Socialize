@@ -16,7 +16,18 @@
 		FADE00000000000000000002 /* GlyphGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADE00000000000000000001 /* GlyphGrid.swift */; };
 		028B836D2BEC2A2000630BC7 /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028B836C2BEC2A2000630BC7 /* SignUpView.swift */; };
 		028B836F2BECA88100630BC7 /* SignUpViewBottomActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028B836E2BECA88100630BC7 /* SignUpViewBottomActions.swift */; };
+		FADE00000000000000000013 /* GlyphGridTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADE00000000000000000012 /* GlyphGridTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FADE0000000000000000001D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 028B832F2BE61BE900630BC7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 028B83362BE61BE900630BC7;
+			remoteInfo = Socialize;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		028B83372BE61BE900630BC7 /* Socialize.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Socialize.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -29,10 +40,19 @@
 		FADE00000000000000000001 /* GlyphGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlyphGrid.swift; sourceTree = "<group>"; };
 		028B836C2BEC2A2000630BC7 /* SignUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
 		028B836E2BECA88100630BC7 /* SignUpViewBottomActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewBottomActions.swift; sourceTree = "<group>"; };
+		FADE00000000000000000011 /* SocializeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SocializeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FADE00000000000000000012 /* GlyphGridTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlyphGridTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		028B83342BE61BE900630BC7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FADE00000000000000000016 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -46,6 +66,7 @@
 			isa = PBXGroup;
 			children = (
 				028B83392BE61BE900630BC7 /* Socialize */,
+				FADE00000000000000000014 /* SocializeTests */,
 				028B83382BE61BE900630BC7 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,8 +75,17 @@
 			isa = PBXGroup;
 			children = (
 				028B83372BE61BE900630BC7 /* Socialize.app */,
+				FADE00000000000000000011 /* SocializeTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FADE00000000000000000014 /* SocializeTests */ = {
+			isa = PBXGroup;
+			children = (
+				FADE00000000000000000012 /* GlyphGridTests.swift */,
+			);
+			path = SocializeTests;
 			sourceTree = "<group>";
 		};
 		028B83392BE61BE900630BC7 /* Socialize */ = {
@@ -102,6 +132,24 @@
 			productReference = 028B83372BE61BE900630BC7 /* Socialize.app */;
 			productType = "com.apple.product-type.application";
 		};
+		FADE0000000000000000001B /* SocializeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FADE00000000000000000018 /* Build configuration list for PBXNativeTarget "SocializeTests" */;
+			buildPhases = (
+				FADE00000000000000000015 /* Sources */,
+				FADE00000000000000000016 /* Frameworks */,
+				FADE00000000000000000017 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FADE0000000000000000001C /* PBXTargetDependency */,
+			);
+			name = SocializeTests;
+			productName = SocializeTests;
+			productReference = FADE00000000000000000011 /* SocializeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -114,6 +162,10 @@
 				TargetAttributes = {
 					028B83362BE61BE900630BC7 = {
 						CreatedOnToolsVersion = 15.3;
+					};
+					FADE0000000000000000001B = {
+						CreatedOnToolsVersion = 15.3;
+						TestTargetID = 028B83362BE61BE900630BC7;
 					};
 				};
 			};
@@ -131,6 +183,7 @@
 			projectRoot = "";
 			targets = (
 				028B83362BE61BE900630BC7 /* Socialize */,
+				FADE0000000000000000001B /* SocializeTests */,
 			);
 		};
 /* End PBXProject section */
@@ -142,6 +195,13 @@
 			files = (
 				028B83422BE61BEA00630BC7 /* Preview Assets.xcassets in Resources */,
 				028B833F2BE61BEA00630BC7 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FADE00000000000000000017 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -162,7 +222,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FADE00000000000000000015 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FADE00000000000000000013 /* GlyphGridTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FADE0000000000000000001C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 028B83362BE61BE900630BC7 /* Socialize */;
+			targetProxy = FADE0000000000000000001D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		028B83592BE61BEB00630BC7 /* Debug */ = {
@@ -338,6 +414,44 @@
 			};
 			name = Release;
 		};
+		FADE00000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexandrebevilacqua.SocializeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Socialize.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Socialize";
+			};
+			name = Debug;
+		};
+		FADE0000000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexandrebevilacqua.SocializeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Socialize.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Socialize";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -355,6 +469,15 @@
 			buildConfigurations = (
 				028B835C2BE61BEB00630BC7 /* Debug */,
 				028B835D2BE61BEB00630BC7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FADE00000000000000000018 /* Build configuration list for PBXNativeTarget "SocializeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FADE00000000000000000019 /* Debug */,
+				FADE0000000000000000001A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
