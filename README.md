@@ -17,7 +17,7 @@ them yet.
 
 ## Features
 
-- **Seamless, efficient background:** a full-screen grid of alpha glyphs scrolls and loops with no visible seam, driven by one animated value and flattened per row, so it stays smooth without a stack of animations.
+- **Smooth background:** the glyphs keep scrolling at a steady pace without stutter.
 - **Built for accessibility:** text scales with Dynamic Type, the lower half scrolls and the log-in line stacks at the largest sizes, the background freezes when Reduce Motion is on, and VoiceOver reads only the title, tagline and buttons.
 
 ## Architecture
@@ -66,10 +66,8 @@ Press ⌘R to run on a simulator, or ⌘U to run the tests.
 
 ## Tests
 
-A Swift Testing target covers the background geometry in `GlyphGrid`: how many
-rows fill the screen, each row's offset, and the mirrored direction. It checks
-that the loop advances exactly one cell with no seam and that adjacent rows move
-in opposite directions.
+- **Background geometry:** a Swift Testing target checks the grid's row layout and offsets, so the scrolling math stays correct.
+  - e.g. `GlyphGrid`.
 
 ## Author
 
