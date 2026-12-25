@@ -51,9 +51,10 @@ struct SignUpViewBottomActions: View {
                     logInLine
                 }
                 .frame(maxWidth: .infinity)
-                .frame(minHeight: proxy.size.height)
                 .padding()
+                .frame(minHeight: proxy.size.height)
             }
+            .scrollBounceBehavior(.basedOnSize)
         }
     }
 
