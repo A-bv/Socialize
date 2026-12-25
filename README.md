@@ -38,16 +38,14 @@ no visible seam. Each row is flattened into one image with `drawingGroup`.
 ### Limits
 
 There is no backend. The custom design fonts are not bundled, so the screen
-uses the system font. Reduce Motion is read at launch, so turning it on while
-the screen is open does not stop the scroll. Each of the title's two lines is
-held to one line and shrinks at the largest text sizes by design, rather than
-wrapping.
+uses the system font. Each of the title's two lines is held to one line and
+shrinks at the largest text sizes by design, rather than wrapping.
 
 ## Accessibility
 
 Text scales with Dynamic Type. The background and the logo are hidden from
 VoiceOver, so it reads only the title, the tagline and the buttons. The
-background holds still when Reduce Motion is on at launch.
+background holds still when Reduce Motion is on.
 
 ## Requirements
 
