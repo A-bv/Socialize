@@ -20,23 +20,36 @@ them yet.
 - **Seamless, efficient background** — a full-screen grid of alpha glyphs scrolls and loops with no visible seam, driven by one animated value and flattened per row, so it stays smooth without a stack of animations.
 - **Built for accessibility** — text scales with Dynamic Type, the lower half scrolls and the log-in line stacks at the largest sizes, the background freezes when Reduce Motion is on, and VoiceOver reads only the title, tagline and buttons.
 
-## How it works
+## Architecture
 
-The screen is one ZStack in `SignUpView`. Its layers, front to back:
+The app is one screen: it has no storage, no networking and no third-party library. The code has three parts:
 
-```
-SignUpViewBottomActions   title, tagline, two buttons
-AlphaIcon                 the logo
-LinearGradient            darkens toward the text
-AnimatedBackground        the glyph grid: AlphaGlyph tiles AlphaIcon, one phase scrolls every row
-Image                     the background photo
-```
+- **Screen** shows the content: it stacks the Components, a gradient and a photo in layers. The app's entry point shows it at launch.
+  - e.g. one `ZStack` in `SignUpView`, shown by `SocializeApp`.
+- **Components** draw the pieces of the screen.
+  - e.g. `AnimatedBackground`, `AlphaIcon`, `SignUpViewBottomActions`.
+- **Rules** compute the grid of the background: the cell size, the number of rows and each row's offset. They have no view and no animation, so tests check them directly.
+  - e.g. `GlyphGrid`.
 
-The grid scrolls from a single animated value. `AnimatedBackground` holds a
-`phase` that runs from 0 to 1 and repeats. Every row reads its offset from that
-one value, so the rows stay in step. Even rows move right, odd rows move left,
-each by one cell width, so the identical glyphs line up again and the loop has
-no visible seam. Each row is flattened into one image with `drawingGroup`.
+From front to back, the screen shows:
+
+1. The title, the tagline and the two buttons.
+   - e.g. `SignUpViewBottomActions`.
+2. The logo.
+   - e.g. `AlphaIcon`.
+3. A gradient that darkens toward the text.
+4. The animated background, a grid of glyphs.
+   - e.g. `AnimatedBackground` repeats `AlphaGlyph`, which draws one `AlphaIcon` in a grid cell.
+5. The background photo.
+
+How the background moves:
+
+- **One animated value:** the background holds one value that runs from 0 to 1 and repeats. Every row reads its offset from it, so the rows stay in step.
+  - e.g. `phase` in `AnimatedBackground`.
+- **Seamless loop:** even rows move right and odd rows move left, each by one cell width, so the identical glyphs line up again when the loop restarts.
+- **Flattened rows:** each row is flattened into one image before it moves, so the animation moves one image per row.
+  - e.g. `drawingGroup`.
+- **Reduce Motion:** each row's offset reads this iOS accessibility setting, so the grid stops as soon as it turns on.
 
 ## Build & run
 
