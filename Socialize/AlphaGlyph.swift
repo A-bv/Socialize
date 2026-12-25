@@ -8,12 +8,12 @@
 import SwiftUI
 
 /// One α glyph, sized to a grid cell. It does not move on its own: the parent
-/// row applies the horizontal scroll. Even rows draw it mirrored, so the
+/// row applies the horizontal scroll. Mirrored rows draw it flipped, so the
 /// pattern alternates.
 struct AlphaGlyph: View {
     let color: Color
     let cellSize: CGFloat
-    let rowIndex: Int
+    let mirrored: Bool
 
     private enum Constants {
         /// The outline variant of the α mark used for the background.
@@ -30,12 +30,8 @@ struct AlphaGlyph: View {
 
         AlphaIcon(assetName: Constants.asset, frameSize: markSize, color: color)
             .frame(width: cellSize, height: cellSize)
-            .scaleEffect(isMirrored(rowIndex)
+            .scaleEffect(mirrored
                 ? CGSize(width: -1, height: 1)
                 : CGSize(width: 1, height: 1))
-    }
-
-    private func isMirrored(_ rowIndex: Int) -> Bool {
-        rowIndex.isMultiple(of: 2)
     }
 }
