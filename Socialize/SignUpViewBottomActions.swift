@@ -103,6 +103,8 @@ struct SignUpViewBottomActions: View {
                 logInButton
             }
         }
+        // Read the prompt and the button as one "Already have an account? Log in".
+        .accessibilityElement(children: .combine)
     }
 
     private var prompt: some View {
