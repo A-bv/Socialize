@@ -4,12 +4,10 @@
 
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 ![iOS 17.4+](https://img.shields.io/badge/iOS-17.4%2B-007AFF?logo=apple&logoColor=white)
-![SwiftUI](https://img.shields.io/badge/SwiftUI-0A84FF?logo=swift&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-8E44AD)
+[![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-One screen: a sign-up and log-in landing over the scrolling background. The two
-buttons are placeholders. There is no navigation, network or sign-in behind
-them yet.
+It is one screen, where a user would sign up or log in. The two buttons are placeholders: there is no navigation, network or sign-in behind them yet.
 
 <p align="center">
   <img src="docs/demo.gif" alt="The Socialize welcome screen, with a background of scrolling alpha glyphs" width="280">
@@ -53,21 +51,24 @@ How the background moves:
 
 ## Build & run
 
-Requires Xcode 16 or later (Swift 6 language mode) and iOS 17.4 or later. iPhone
-only.
+Requires Xcode 16 or later.
 
-```bash
+```sh
 git clone https://github.com/A-bv/Socialize.git
 cd Socialize
 open Socialize.xcodeproj
 ```
 
-Press ⌘R to run on a simulator, or ⌘U to run the tests.
+Press **⌘R** to run the app and **⌘U** to run the tests, or from the terminal:
+
+```sh
+xcodebuild test -project Socialize.xcodeproj -scheme Socialize \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
 
 ## Tests
 
-- **Background geometry:** a Swift Testing target checks the grid's row layout and offsets, so the scrolling math stays correct.
-  - e.g. `GlyphGrid`.
+- **Unit tests:** the grid of the background, with its number of rows and each row's offset.
 
 ## Author
 
