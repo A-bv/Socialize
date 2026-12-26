@@ -17,10 +17,6 @@ It is one screen, where a user would sign up or log in. The two buttons are plac
 
 - **Smooth background:** the glyphs keep scrolling at a steady pace without stutter.
 
-## Interface
-
-- **Accessibility:** checked in the simulator, but not reviewed against WCAG 2.1 AA or tried with VoiceOver on a phone. Text follows the user's chosen size, and the layout scrolls at the largest sizes. The background freezes with Reduce Motion. Known limits: the app stays in portrait, the log-in button is announced without its name, and the contrast of the text was not measured.
-
 ## Architecture
 
 The app is one screen: it has no storage, no networking and no third-party library. The code has three parts:
@@ -72,6 +68,14 @@ xcodebuild test -project Socialize.xcodeproj -scheme Socialize \
 ## Tests
 
 - **Unit tests:** the grid of the background, with its number of rows and each row's offset.
+
+## Accessibility
+
+**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+
+- **Works:** text follows the user's chosen size, the layout scrolls at the largest sizes, and the background freezes with Reduce Motion.
+- **To fix:** the app stays in portrait, and the moving background has no pause button.
+- **Not checked:** VoiceOver on a phone, keyboard use, and text contrast over the background.
 
 ## Author
 
