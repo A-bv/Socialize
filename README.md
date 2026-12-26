@@ -16,7 +16,10 @@ It is one screen, where a user would sign up or log in. The two buttons are plac
 ## Features
 
 - **Smooth background:** the glyphs keep scrolling at a steady pace without stutter.
-- **Built for accessibility:** text scales with Dynamic Type, the lower half scrolls and the log-in line stacks at the largest sizes, the background freezes when Reduce Motion is on, and VoiceOver reads only the title, tagline and buttons.
+
+## Interface
+
+- **Accessibility:** checked in the simulator, but not reviewed against WCAG 2.1 AA or tried with VoiceOver on a phone. Text follows the user's chosen size, and the layout scrolls at the largest sizes. The background freezes with Reduce Motion. Known limits: the app stays in portrait, the log-in button is announced without its name, and the contrast of the text was not measured.
 
 ## Architecture
 
