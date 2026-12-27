@@ -58,4 +58,22 @@ struct GlyphGridTests {
         #expect(even > 0)
         #expect(odd < 0)
     }
+
+    @Test func rowAlwaysCoversTheWidth() {
+        // At every point in its loop a row must leave no gap at either edge: it
+        // starts at or before the left edge and extends past the right edge.
+        // Travel and direction alone pass even when a row drifts off-screen.
+        let width: CGFloat = 400
+        let covering = GlyphGrid(width: width, height: 800)
+        let span = CGFloat(covering.glyphsPerRow) * covering.cellSize
+        // Row 0 is mirrored and row 1 is not, so this covers both kinds.
+        for row in 0..<2 {
+            for step in 0...10 {
+                let phase = CGFloat(step) / 10
+                let offset = covering.rowOffset(row: row, phase: phase)
+                #expect(offset <= 0)
+                #expect(offset + span >= width)
+            }
+        }
+    }
 }
