@@ -13,9 +13,10 @@ import SwiftUI
 struct AnimatedBackground: View {
     let glyphColor: Color
 
-    /// When Reduce Motion is on the grid holds still. Each row's offset reads
-    /// this directly, so turning the setting on freezes the grid at once, even
-    /// while the screen is open; `onChange` also halts the driving animation.
+    /// When Reduce Motion is on the grid holds still. The grid's `id` is tied to
+    /// the setting, so turning it on rebuilds the grid and tears down the running
+    /// scroll animation, which stops the motion at once even while the screen is
+    /// open. Each row's offset then reads the setting and stays at rest.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: CGFloat = 0
     private let cycleDuration: Double = 20
@@ -42,14 +43,16 @@ struct AnimatedBackground: View {
             }
             .onChange(of: reduceMotion, initial: true) { _, isOn in
                 if isOn {
-                    // Replace the repeating animation with an instant one to stop it.
-                    withAnimation(.linear(duration: 0)) { phase = 0 }
+                    phase = 0
                 } else {
                     withAnimation(.linear(duration: cycleDuration).repeatForever(autoreverses: false)) {
                         phase = 1
                     }
                 }
             }
+            // Rebuild the grid when Reduce Motion changes, so the repeating
+            // animation is discarded. Resetting `phase` alone does not stop it.
+            .id(reduceMotion)
         }
         .ignoresSafeArea()
     }
