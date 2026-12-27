@@ -80,7 +80,7 @@ struct SignUpView: View {
                 }
 
                 SignUpViewBottomActions(
-                    buttonColor: Constants.brandColor,
+                    brandColor: Constants.brandColor,
                     onCreateAccount: onCreateAccount,
                     onLogIn: onLogIn)
             }

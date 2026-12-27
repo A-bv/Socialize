@@ -11,7 +11,7 @@ import SwiftUI
 /// sign-up and log-in buttons. The buttons take closures; they default to no-op
 /// because no flow is wired yet.
 struct SignUpViewBottomActions: View {
-    let buttonColor: Color
+    let brandColor: Color
     var onCreateAccount: () -> Void = {}
     var onLogIn: () -> Void = {}
 
@@ -65,7 +65,7 @@ struct SignUpViewBottomActions: View {
             .lineLimit(2)
             .minimumScaleFactor(0.6)
             .multilineTextAlignment(.center)
-            .foregroundStyle(buttonColor)
+            .foregroundStyle(brandColor)
             .frame(maxWidth: .infinity)
             .accessibilityAddTraits(.isHeader)
     }
@@ -74,7 +74,7 @@ struct SignUpViewBottomActions: View {
         Text("Connect with friends and the world around you.")
             .font(.system(size: bodySize))
             .multilineTextAlignment(.center)
-            .foregroundStyle(buttonColor)
+            .foregroundStyle(brandColor)
             .frame(maxWidth: .infinity)
     }
 
@@ -85,7 +85,7 @@ struct SignUpViewBottomActions: View {
                 .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
                 .frame(minHeight: Constants.buttonMinHeight)
-                .background(buttonColor)
+                .background(brandColor)
                 .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
         }
     }
@@ -107,7 +107,7 @@ struct SignUpViewBottomActions: View {
 
     private var prompt: some View {
         Text("Already have an account?")
-            .foregroundStyle(buttonColor)
+            .foregroundStyle(brandColor)
             .multilineTextAlignment(.center)
     }
 
@@ -115,7 +115,7 @@ struct SignUpViewBottomActions: View {
         Button(action: onLogIn) {
             Text("Log in")
                 .bold()
-                .foregroundStyle(buttonColor)
+                .foregroundStyle(brandColor)
                 .frame(minHeight: Constants.minTapTarget)
                 .contentShape(Rectangle())
         }
@@ -125,6 +125,6 @@ struct SignUpViewBottomActions: View {
 #Preview {
     ZStack {
         Color.black
-        SignUpViewBottomActions(buttonColor: .white)
+        SignUpViewBottomActions(brandColor: .white)
     }
 }
