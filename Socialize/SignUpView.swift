@@ -13,6 +13,11 @@ struct SignUpView: View {
     var onCreateAccount: () -> Void = {}
     var onLogIn: () -> Void = {}
 
+    /// At accessibility text sizes the text grows and climbs into the logo and
+    /// the brighter glyphs near the top, so we hide the logo and darken the
+    /// backdrop to keep the text readable.
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private enum Constants {
         static let logoHeight: CGFloat = 144
         static let logoWidth: CGFloat = 150
@@ -21,6 +26,8 @@ struct SignUpView: View {
         static let logoYOffset: CGFloat = -logoHeight / 1.55
         /// The gradient is pushed down by this fraction of the height.
         static let gradientYOffsetFactor: CGFloat = 1.0 / 6.0
+        /// Darkening added behind the text at accessibility sizes only.
+        static let accessibilityScrimOpacity: Double = 0.45
     }
 
     var body: some View {
@@ -46,13 +53,20 @@ struct SignUpView: View {
                     .ignoresSafeArea()
                     .offset(y: proxy.size.height * Constants.gradientYOffsetFactor)
 
-                AlphaIcon(
-                    frameSize: CGSize(
-                        width: Constants.logoWidth,
-                        height: Constants.logoHeight),
-                    color: Constants.brandColor)
-                    .offset(y: Constants.logoYOffset)
-                    .accessibilityHidden(true)
+                // At accessibility sizes the text reaches the brighter top of the
+                // screen; this even scrim darkens the photo and glyphs behind it.
+                if dynamicTypeSize.isAccessibilitySize {
+                    Color.black.opacity(Constants.accessibilityScrimOpacity)
+                        .ignoresSafeArea()
+                } else {
+                    AlphaIcon(
+                        frameSize: CGSize(
+                            width: Constants.logoWidth,
+                            height: Constants.logoHeight),
+                        color: Constants.brandColor)
+                        .offset(y: Constants.logoYOffset)
+                        .accessibilityHidden(true)
+                }
 
                 SignUpViewBottomActions(
                     buttonColor: Constants.brandColor,
