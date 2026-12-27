@@ -71,11 +71,11 @@ xcodebuild test -project Socialize.xcodeproj -scheme Socialize \
 
 ## Accessibility
 
-**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, one still open.
 
-- **Works:** text follows the user's chosen size, the layout scrolls at the largest sizes, and the background freezes with Reduce Motion.
-- **To fix:** the app stays in portrait, and the moving background has no pause button.
-- **Not checked:** VoiceOver on a phone, keyboard use, and text contrast over the background.
+- **Works:** text contrast, larger text, keyboard use, and a background that stops with Reduce Motion.
+- **Limits:** the app stays in portrait.
+- **Not checked:** listening with VoiceOver on a phone.
 
 ## Author
 
