@@ -15,15 +15,15 @@ struct GlyphGridTests {
 
     @Test func rowCountCoversFullHeight() {
         // An exact division still adds one covering row.
-        #expect(grid.rowCount(forHeight: 800) == 9)
+        #expect(grid.rowCount == 9)
         // A non-exact division truncates, then adds the covering row.
-        #expect(grid.rowCount(forHeight: 850) == 9)
+        #expect(GlyphGrid(width: 400, height: 850).rowCount == 9)
     }
 
     @Test func zeroWidthGivesNoRows() {
         let empty = GlyphGrid(width: 0, height: 800)
         #expect(empty.cellSize == 0)
-        #expect(empty.rowCount(forHeight: 800) == 0)
+        #expect(empty.rowCount == 0)
         #expect(empty.glyphsPerRow == 0)
     }
 

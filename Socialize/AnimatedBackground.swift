@@ -24,7 +24,7 @@ struct AnimatedBackground: View {
     var body: some View {
         GeometryReader { proxy in
             let grid = GlyphGrid(width: proxy.size.width, height: proxy.size.height)
-            let rows = grid.rowCount(forHeight: proxy.size.height)
+            let rows = grid.rowCount
 
             VStack(spacing: 0) {
                 ForEach(0..<rows, id: \.self) { row in

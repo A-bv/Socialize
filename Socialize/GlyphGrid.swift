@@ -10,18 +10,20 @@ import CoreGraphics
 /// The geometry of the scrolling glyph background. It is a plain value with no
 /// view or animation, so every rule here can be tested on its own.
 struct GlyphGrid {
-    /// Four cells span the shorter side.
-    static let cellsPerWidth = 4
+    /// Four cells span the shorter side of the screen.
+    static let cellsAcrossShortSide = 4
 
     /// The side of one square cell.
     let cellSize: CGFloat
     private let width: CGFloat
+    private let height: CGFloat
 
     init(width: CGFloat, height: CGFloat) {
         // Base the cell on the shorter side so the glyphs keep the same size in
         // portrait and landscape; the width then decides how many fill a row.
-        cellSize = min(width, height) / CGFloat(Self.cellsPerWidth)
+        cellSize = min(width, height) / CGFloat(Self.cellsAcrossShortSide)
         self.width = width
+        self.height = height
     }
 
     /// Cells needed to span the width, plus one extra that stays filled as a row
@@ -31,9 +33,9 @@ struct GlyphGrid {
         return Int((width / cellSize).rounded(.up)) + 1
     }
 
-    /// Rows needed to cover `height`, plus one so a non-exact division still
-    /// fills the screen. Zero when there is no width to divide.
-    func rowCount(forHeight height: CGFloat) -> Int {
+    /// Rows needed to cover the height, plus one so a non-exact division still
+    /// fills the screen. Zero when there is no cell to place.
+    var rowCount: Int {
         guard cellSize > 0 else { return 0 }
         return Int(height / cellSize) + 1
     }
