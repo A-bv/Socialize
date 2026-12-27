@@ -73,9 +73,7 @@ xcodebuild test -project Socialize.xcodeproj -scheme Socialize \
 
 **Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, one still open.
 
-- **Works:** text contrast, larger text, keyboard use, and a background that stops with Reduce Motion.
-- **Limits:** the app stays in portrait.
-- **Not checked:** listening with VoiceOver on a phone.
+**To reach 3/3:** let the app rotate, then listen to it with VoiceOver.
 
 ## Author
 
