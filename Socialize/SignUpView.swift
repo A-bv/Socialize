@@ -13,10 +13,16 @@ struct SignUpView: View {
     var onCreateAccount: () -> Void = {}
     var onLogIn: () -> Void = {}
 
-    /// At accessibility text sizes the text grows and climbs into the logo and
-    /// the brighter glyphs near the top, so we hide the logo and darken the
-    /// backdrop to keep the text readable.
+    /// When the text is large, or the screen is short in landscape, the text
+    /// grows or climbs into the logo and the brighter glyphs near the top, so we
+    /// hide the logo and darken the backdrop to keep the text readable.
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    /// Large text or a short (landscape) screen hides the logo and adds a scrim.
+    private var usesCompactBackdrop: Bool {
+        dynamicTypeSize.isAccessibilitySize || verticalSizeClass == .compact
+    }
 
     private enum Constants {
         static let logoHeight: CGFloat = 144
@@ -26,20 +32,25 @@ struct SignUpView: View {
         static let logoYOffset: CGFloat = -logoHeight / 1.55
         /// The gradient is pushed down by this fraction of the height.
         static let gradientYOffsetFactor: CGFloat = 1.0 / 6.0
-        /// Darkening added behind the text at accessibility sizes only.
-        static let accessibilityScrimOpacity: Double = 0.45
+        /// Darkening added behind the text when the backdrop is compact.
+        static let scrimOpacity: Double = 0.55
     }
 
     var body: some View {
         GeometryReader { proxy in
             ZStack {
-                Image("SignUpBackgroundImage")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: proxy.size.width, height: proxy.size.height)
-                    .clipped()
-                    .ignoresSafeArea()
-                    .accessibilityHidden(true)
+                // Its own geometry reader, freed of the safe area, so the photo
+                // fills the whole screen — including the notch and home-indicator
+                // margins in landscape — instead of leaving a band on the side.
+                GeometryReader { screen in
+                    Image("SignUpBackgroundImage")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: screen.size.width, height: screen.size.height)
+                        .clipped()
+                }
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
 
                 AnimatedBackground(glyphColor: Constants.brandColor)
                     .accessibilityHidden(true)
@@ -53,10 +64,10 @@ struct SignUpView: View {
                     .ignoresSafeArea()
                     .offset(y: proxy.size.height * Constants.gradientYOffsetFactor)
 
-                // At accessibility sizes the text reaches the brighter top of the
-                // screen; this even scrim darkens the photo and glyphs behind it.
-                if dynamicTypeSize.isAccessibilitySize {
-                    Color.black.opacity(Constants.accessibilityScrimOpacity)
+                // When the text reaches the brighter top of the screen, this even
+                // scrim darkens the photo and glyphs behind it instead of the logo.
+                if usesCompactBackdrop {
+                    Color.black.opacity(Constants.scrimOpacity)
                         .ignoresSafeArea()
                 } else {
                     AlphaIcon(
