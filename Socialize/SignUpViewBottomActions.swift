@@ -16,10 +16,7 @@ struct SignUpViewBottomActions: View {
     var onLogIn: () -> Void = {}
 
     // Sizes scale with Dynamic Type instead of being pinned to fixed points.
-    // NOTE: the design calls for the custom "Krok" / "Roboto" faces; until they
-    // are bundled and registered under `UIAppFonts`, the system font is used on
-    // purpose (rather than silently substituted). Swap in `Font.custom(...)`
-    // here once the resources exist.
+    // The system rounded font is the chosen face for this screen.
     @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 54
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 16
 
