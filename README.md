@@ -44,7 +44,9 @@ Rows of symbols slide in opposite directions, in an endless loop.
 
 ## Accessibility
 
-**Grade: 3/3.** Every WCAG 2.1 AA criterion met, self-assessed on December 28, 2026.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 28, 2026, with no known problem left.
+
+**To reach 3/3:** listen to the app with VoiceOver.
 
 ## Build & run
 
