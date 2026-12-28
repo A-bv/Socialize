@@ -13,6 +13,8 @@ struct SocializeApp: App {
     var body: some Scene {
         WindowGroup {
             SignUpView()
+                // VoiceOver uses an English voice, whatever the iPhone's language.
+                .environment(\.locale, Locale(identifier: "en"))
         }
     }
 }
