@@ -40,7 +40,7 @@ Rows of symbols slide in opposite directions, in an endless loop.
 
 ## Tests
 
-- **Unit tests (Swift Testing):** the rows fill the screen, move in opposite directions and loop exactly.
+- **Unit tests (Swift Testing):** the rows fill the screen, move in opposite directions and loop exactly. The logo hides when the text is large or the screen is short.
 
 ## Accessibility
 

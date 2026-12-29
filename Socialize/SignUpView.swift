@@ -21,7 +21,14 @@ struct SignUpView: View {
 
     /// Large text or a short (landscape) screen hides the logo and adds a scrim.
     private var usesCompactBackdrop: Bool {
-        dynamicTypeSize.isAccessibilitySize || verticalSizeClass == .compact
+        Self.usesCompactBackdrop(
+            isAccessibilityTextSize: dynamicTypeSize.isAccessibilitySize,
+            isShortScreen: verticalSizeClass == .compact)
+    }
+
+    /// Kept apart from the environment, so it can be tested.
+    static func usesCompactBackdrop(isAccessibilityTextSize: Bool, isShortScreen: Bool) -> Bool {
+        isAccessibilityTextSize || isShortScreen
     }
 
     private enum Constants {

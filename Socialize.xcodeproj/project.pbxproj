@@ -17,6 +17,7 @@
 		028B836D2BEC2A2000630BC7 /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028B836C2BEC2A2000630BC7 /* SignUpView.swift */; };
 		028B836F2BECA88100630BC7 /* SignUpViewBottomActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028B836E2BECA88100630BC7 /* SignUpViewBottomActions.swift */; };
 		FADE00000000000000000013 /* GlyphGridTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADE00000000000000000012 /* GlyphGridTests.swift */; };
+		FADE00000000000000000021 /* SignUpViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADE00000000000000000020 /* SignUpViewTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -42,6 +43,7 @@
 		028B836E2BECA88100630BC7 /* SignUpViewBottomActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewBottomActions.swift; sourceTree = "<group>"; };
 		FADE00000000000000000011 /* SocializeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SocializeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FADE00000000000000000012 /* GlyphGridTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlyphGridTests.swift; sourceTree = "<group>"; };
+		FADE00000000000000000020 /* SignUpViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -84,6 +86,7 @@
 			isa = PBXGroup;
 			children = (
 				FADE00000000000000000012 /* GlyphGridTests.swift */,
+				FADE00000000000000000020 /* SignUpViewTests.swift */,
 			);
 			path = SocializeTests;
 			sourceTree = "<group>";
@@ -227,6 +230,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				FADE00000000000000000013 /* GlyphGridTests.swift in Sources */,
+				FADE00000000000000000021 /* SignUpViewTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
