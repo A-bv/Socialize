@@ -41,6 +41,7 @@ Rows of symbols slide in opposite directions, in an endless loop.
 ## Tests
 
 - **Unit tests (Swift Testing):** the rows fill the screen, move in opposite directions and loop exactly. The logo hides when the text is large or the screen is short.
+- **No CI:** the tests run in Xcode, to keep the project small.
 
 ## Accessibility
 
@@ -62,6 +63,8 @@ Press **⌘R** to run the app and **⌘U** to run the tests, or from the termina
 xcodebuild test -project Socialize.xcodeproj -scheme Socialize \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
+
+Replace `iPhone 17 Pro` with any iPhone simulator listed by `xcrun simctl list devices available`.
 
 ## Author
 
