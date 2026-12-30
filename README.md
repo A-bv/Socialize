@@ -22,11 +22,26 @@ This is a design demo: the two buttons do nothing.
 
 ## Architecture
 
-The app is one screen, with no data to load or save. Its code has three parts:
+<p align="center">
+  <a href="docs/architecture-dark.png">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+      <img src="docs/architecture-light.png" width="100%" alt="View-based architecture diagram: when the app starts, the App starts the Screen. The Screen is made of Components and shows the Assets. Components show the Assets and ask the Grid where the moving rows go.">
+    </picture>
+  </a>
+  <br>
+  <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
+</p>
 
-- **Screen:** stacks the pieces, e.g. the text over the moving background.
-- **Components:** draw the pieces, e.g. the logo.
-- **Grid:** calculates how the background rows fit and move. Tests check it without the screen.
+The screen is made only of **views** (what the user sees). The calculations for the moving background are apart, in the **Grid**, so tests can check them without the screen.
+
+<details>
+<summary><b>Architecture alternatives</b></summary>
+
+- **MVVM:** puts the logic behind a screen in a ViewModel, but this screen loads no data and its buttons do nothing.
+- **MVC:** made for view controllers, which SwiftUI doesn't have.
+
+</details>
 
 ## Technical choices
 
