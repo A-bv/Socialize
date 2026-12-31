@@ -22,6 +22,8 @@ This is a design demo: the two buttons do nothing.
 
 ## Architecture
 
+The screen is made only of **views** (what the user sees). The calculations for the moving background are apart, in the **Grid**, so tests can check them without the screen.
+
 <p align="center">
   <a href="docs/architecture-dark.png">
     <picture>
@@ -32,8 +34,6 @@ This is a design demo: the two buttons do nothing.
   <br>
   <sub>Full size: <a href="docs/architecture-light.png">light</a> · <a href="docs/architecture-dark.png">dark</a></sub>
 </p>
-
-The screen is made only of **views** (what the user sees). The calculations for the moving background are apart, in the **Grid**, so tests can check them without the screen.
 
 <details>
 <summary><b>Architecture alternatives</b></summary>
